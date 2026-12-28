@@ -10,12 +10,27 @@ def setup_db():
     db.execute("CREATE TABLE users (username TEXT, email TEXT)")
     db.execute("INSERT INTO users VALUES ('sam', 'sam@lab.local')")
     db.execute("INSERT INTO users VALUES ('admin', 'admin@lab.local')")
+    db.execute("DROP TABLE IF EXISTS comments")
+    db.execute("CREATE TABLE comments (text TEXT)")
     db.commit()
     db.close()
 
 @app.route("/")
 def home():
     return "AppSec lab is running"
+
+@app.route("/comments", methods=["GET", "POST"])
+def comments():
+    db = sqlite3.connect("lab.db")
+    if request.method == "POST":
+        db.execute("INSERT INTO comments VALUES (?)", (request.form["text"],))
+        db.commit()
+    rows = db.execute("SELECT text FROM comments").fetchall()
+    db.close()
+    page = '<form method="post"><input name="text"><button>Post</button></form>'
+    for row in rows:
+        page += "<p>" + row[0] + "</p>"
+    return page
 
 @app.route("/search")
 def search():
