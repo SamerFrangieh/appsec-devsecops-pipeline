@@ -1,5 +1,7 @@
 import sqlite3
 from flask import Flask, request, session
+import os
+from flask import send_from_directory
 from markupsafe import escape
 
 app = Flask(__name__)
@@ -98,6 +100,21 @@ def change_email():
             '<input name="email" placeholder="new email">'
             '<button>Update email</button></form>')
 
+UPLOAD_FOLDER = "uploads"
+@app.route("/upload", methods=["GET", "POST"])
+def upload():
+    if request.method == "POST":
+        file = request.files["file"]
+        os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+        file.save(os.path.join(UPLOAD_FOLDER, file.filename))
+        return f"Uploaded {file.filename}"
+    return ('<form method="post" enctype="multipart/form-data">'
+            '<input type="file" name="file">'
+            '<button>Upload</button></form>')
+
+@app.route("/uploads/<path:filename>")
+def uploaded_file(filename):
+    return send_from_directory(UPLOAD_FOLDER, filename)
 
 if __name__ == "__main__":
     setup_db()
