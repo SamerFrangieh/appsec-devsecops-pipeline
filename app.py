@@ -116,6 +116,11 @@ def upload():
 def uploaded_file(filename):
     return send_from_directory(UPLOAD_FOLDER, filename)
 
+
+@app.route("/crash")
+def crash():
+    return 1 / 0
+
 if __name__ == "__main__":
     setup_db()
-    app.run(host="127.0.0.1", port=5000)
+    app.run(host="127.0.0.1", port=5000, debug=True)
