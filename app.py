@@ -1,23 +1,27 @@
 import sqlite3
-from flask import Flask, request
+from flask import Flask, request, session
 from markupsafe import escape
 
 app = Flask(__name__)
+app.secret_key = "dev123"
 
 def setup_db():
     db = sqlite3.connect("lab.db")
     db.execute("DROP TABLE IF EXISTS users")
-    db.execute("CREATE TABLE users (username TEXT, email TEXT)")
-    db.execute("INSERT INTO users VALUES ('sam', 'sam@lab.local')")
-    db.execute("INSERT INTO users VALUES ('admin', 'admin@lab.local')")
+    db.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT, email TEXT, password TEXT)")
+    db.execute("INSERT INTO users VALUES (1, 'sam', 'sam@lab.local', 'sam123')")
+    db.execute("INSERT INTO users VALUES (2, 'admin', 'admin@lab.local', 'admin')")
     db.execute("DROP TABLE IF EXISTS comments")
     db.execute("CREATE TABLE comments (text TEXT)")
     db.commit()
     db.close()
 
 @app.route("/")
+
 def home():
-    return "AppSec lab is running"
+    return ('<h1>AppSec lab</h1>'
+            '<a href="/search?q=">Search</a><br>'
+            '<a href="/comments">Comments</a>')
 
 @app.route("/comments", methods=["GET", "POST"])
 def comments():
@@ -51,6 +55,25 @@ def search_safe():
     rows = db.execute(query, (q,)).fetchall()
     db.close()
     return str(escape(rows))
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        db = sqlite3.connect("lab.db")
+        user = db.execute(
+            "SELECT id FROM users WHERE username = ? AND password = ?",
+            (request.form["username"], request.form["password"])).fetchone()
+        db.close()
+        if user:
+            session["user_id"] = user[0]
+            return f"Logged in as user {user[0]}"
+        return "Wrong username or password"
+    return ('<form method="post">'
+            '<input name="username" placeholder="username">'
+            '<input name="password" type="password" placeholder="password">'
+            '<button>Log in</button></form>')
+
 
 if __name__ == "__main__":
     setup_db()
