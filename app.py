@@ -83,6 +83,21 @@ def profile(user_id):
     db.close()
     return str(escape(user))
 
+@app.route("/change-email", methods=["GET", "POST"])
+def change_email():
+    if "user_id" not in session:
+        return "Please log in first"
+    if request.method == "POST":
+        db = sqlite3.connect("lab.db")
+        db.execute("UPDATE users SET email = ? WHERE id = ?",
+                   (request.form["email"], session["user_id"]))
+        db.commit()
+        db.close()
+        return "Email updated"
+    return ('<form method="post">'
+            '<input name="email" placeholder="new email">'
+            '<button>Update email</button></form>')
+
 
 if __name__ == "__main__":
     setup_db()
