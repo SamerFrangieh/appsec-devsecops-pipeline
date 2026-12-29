@@ -74,6 +74,15 @@ def login():
             '<input name="password" type="password" placeholder="password">'
             '<button>Log in</button></form>')
 
+@app.route("/profile/<int:user_id>")
+def profile(user_id):
+    if "user_id" not in session:
+        return "Please log in first"
+    db = sqlite3.connect("lab.db")
+    user = db.execute("SELECT username, email FROM users WHERE id = ?", (user_id,)).fetchone()
+    db.close()
+    return str(escape(user))
+
 
 if __name__ == "__main__":
     setup_db()
