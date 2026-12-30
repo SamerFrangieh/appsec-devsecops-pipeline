@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: appsec-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: appsec-lab
+  template:
+    metadata:
+      labels:
+        app: appsec-lab
+    spec:
+      containers:
+      - name: appsec-lab
+        image: appsec-lab:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000

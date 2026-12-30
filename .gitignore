@@ -1,6 +1,9 @@
 .venv/
 FLAWS.md
 lab.db
+uploads/
+wget-log
+burpsuite_installer.sh
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
