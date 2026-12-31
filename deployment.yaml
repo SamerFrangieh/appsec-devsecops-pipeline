@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: appsec-lab
-        image: appsec-lab:v1
+        image: appsec-lab:v2
         imagePullPolicy: Never
         ports:
         - containerPort: 5000

@@ -41,7 +41,7 @@ def setup_db():
     db.execute("DROP TABLE IF EXISTS users")
     db.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT, email TEXT, password TEXT)")
     db.execute("INSERT INTO users VALUES (1, 'sam', 'sam@lab.local', ?)", (generate_password_hash("sam123"),))
-    db.execute("INSERT INTO users VALUES (2, 'admin', 'admin@lab.local', ?)", (generate_password_hash("admin"),))
+    db.execute("INSERT INTO users VALUES (2, 'admin', 'admin@lab.local', ?)", (generate_password_hash(secrets.token_urlsafe(16)),))
     db.execute("DROP TABLE IF EXISTS comments")
     db.execute("CREATE TABLE comments (text TEXT)")
     db.commit()

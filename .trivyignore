@@ -1,7 +1,6 @@
 # --- Application-level (confirmed fixed upstream) ---
-# CVE-2025-47273: confirmed upgraded to setuptools 78.1.1 in the active site-packages install;
-# this appears to be a duplicate detection of a leftover reference we could not isolate after
-# reasonable investigation. Accepted for this lab environment.
+# CVE-2025-47273: installed setuptools is 84.2.1 (patched). The 70.3.0 entry likely comes from
+# the component list bundled with pip, not an installed copy. Accepted for this lab.
 CVE-2025-47273
 
 # --- OS-level (Debian 13 "trixie") ---

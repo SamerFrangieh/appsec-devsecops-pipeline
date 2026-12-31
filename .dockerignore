@@ -1,0 +1,8 @@
+.venv
+.git
+evidence
+uploads
+lab.db
+FLAWS.md
+*.tar
+burpsuite_installer.sh

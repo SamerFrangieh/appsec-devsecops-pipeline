@@ -1,0 +1,46 @@
+
+== SQL injection (want: [])
+[]
+[HTTP 200]
+
+== Reflected XSS (want: &lt;script&gt;)
+<h1>Hello, &lt;script&gt;alert(1)&lt;/script&gt;!</h1>
+[HTTP 200]
+
+== Stored XSS (want: &lt;script&gt;)
+<form method="post"><input type="hidden" name="csrf_token" value="3106053dd9cc70d7b91298eae4fc4c40"><input name="text"><button>Post</button></form><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>
+[HTTP 200]
+
+== Normal login (want: Logged in as user 1)
+Logged in as user 1
+[HTTP 200]
+
+== Own profile (want: sam's data)
+(&#39;sam&#39;, &#39;sam@lab.local&#39;)
+[HTTP 200]
+
+== IDOR (want: 403)
+Forbidden: you can only view your own profile
+[HTTP 403]
+
+== CSRF, no token (want: 400)
+Invalid or missing CSRF token
+[HTTP 400]
+
+== Old forged cookie (want: Please log in first)
+Please log in first
+[HTTP 200]
+
+== HTML upload (want: 400)
+File type not allowed
+[HTTP 400]
+
+== Crash page (want: 404)
+<!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+[HTTP 404]
+Wrong username or password
