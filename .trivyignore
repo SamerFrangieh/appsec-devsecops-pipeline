@@ -1,4 +1,27 @@
+# --- Application-level (confirmed fixed upstream) ---
 # CVE-2025-47273: confirmed upgraded to setuptools 78.1.1 in the active site-packages install;
 # this appears to be a duplicate detection of a leftover reference we could not isolate after
 # reasonable investigation. Accepted for this lab environment.
 CVE-2025-47273
+
+# --- OS-level (Debian 13 "trixie") ---
+# As of this scan, Debian has not yet released a patched package for the vulnerabilities below
+# (Trivy reports Status: affected, Fixed Version: none). These are not actionable via apt upgrade
+# and are accepted pending upstream Debian security patches.
+CVE-2026-76642
+CVE-2026-78408
+CVE-2026-78409
+CVE-2026-78410
+CVE-2026-91094
+CVE-2026-54369
+CVE-2026-146838
+CVE-2025-69720
+CVE-2026-119373
+CVE-2026-119374
+CVE-2026-119379
+CVE-2026-119586
+CVE-2026-154739
+CVE-2026-154740
+CVE-2026-159452
+CVE-2026-16742
+CVE-2026-9538
