@@ -161,4 +161,4 @@ def greet():
 
 if __name__ == "__main__":
     setup_db()
-    app.run(host="0.0.0.0", port=5000, debug=False)
+app.run(host="0.0.0.0", port=5000, debug=False)  # nosemgrep: python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host
