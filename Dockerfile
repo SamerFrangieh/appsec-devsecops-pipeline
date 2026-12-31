@@ -4,6 +4,7 @@ WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --upgrade pip setuptools wheel
+RUN find / -path "*/ensurepip/_bundled*" -delete
 RUN pip install -r requirements.txt
 
 COPY . .
